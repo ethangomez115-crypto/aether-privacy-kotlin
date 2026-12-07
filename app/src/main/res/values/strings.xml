@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ÆTHER PRIVACY</string>
+    <string name="shield_channel">Privacy shield</string>
+    <string name="shield_channel_desc">Keeps the privacy shield running while you use other apps.</string>
+</resources>
