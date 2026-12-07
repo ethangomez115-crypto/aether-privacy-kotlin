@@ -17,7 +17,7 @@ one that was actually compiled and installed on the Galaxy A06 5G — lives in t
 |---|---|
 | Source | complete (Kotlin, Compose, CameraX, ML Kit) |
 | Compiled locally | **yes** — Gradle 8.11.1 + AGP 8.9.2 on the phone, `assembleDebug` green |
-| Compiled in CI | GitHub Actions workflow in `.github/workflows/build.yml` (pending first run) |
+| Compiled in CI | workflow ready in `ci/build.yml` (activate by copying it to `.github/workflows/build.yml`) |
 | Tested on a device | not yet |
 
 `assembleDebug` produced a 66 MB APK on the phone itself:
@@ -45,6 +45,10 @@ the bundled ML Kit model is most of it. The APK was built against the phone's ow
 - **Lifecycle** — foreground service with `specialUse|camera` types and an ongoing
   notification (Calibrate / Turn off). Screen-off releases sensors and camera; screen-on
   restores them. The overlay hides itself while the app's own dashboard is visible.
+
+## Download
+
+The signed APK is attached to the [v2.0 release](https://github.com/ethangomez115-crypto/aether-privacy-kotlin/releases/tag/v2.0).
 
 ## Release APK
 
@@ -74,13 +78,15 @@ or run `gradle wrapper --gradle-version 8.11.1` once (Android Studio can do it t
 
 ### GitHub Actions
 
-Push to `main` (or run the workflow manually) and download the
+Copy `ci/build.yml` to `.github/workflows/build.yml` (GitHub refuses workflow files pushed
+by an OAuth app without the `workflow` scope), push to `main`, and download the
 `aether-privacy-kotlin-debug` artifact from the run. The workflow installs platform 36,
 build-tools 35, JDK 17 and Gradle 8.11.1, then runs `:app:assembleDebug`.
 
 ## Layout
 
 ```
+ci/build.yml            GitHub Actions recipe (assembleDebug + APK artifact)
 app/src/main/java/com/buddyapps/aetherprivacy/
 ├── MainActivity.kt     Compose dashboard: dial, live tilt, modes, face card
 ├── ShieldService.kt    foreground service, overlay window, notification, screen receiver
