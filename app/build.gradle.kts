@@ -12,7 +12,8 @@ android {
         applicationId = "com.buddyapps.aetherprivacy"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
+        // 6 so this build can update the Java 1.4 (versionCode 5) install.
+        versionCode = 6
         versionName = "2.0"
     }
 

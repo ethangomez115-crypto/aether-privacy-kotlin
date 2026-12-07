@@ -20,7 +20,7 @@ one that was actually compiled and installed on the Galaxy A06 5G — lives in t
 | Compiled in CI | GitHub Actions workflow in `.github/workflows/build.yml` (pending first run) |
 | Tested on a device | not yet |
 
-`assembleDebug` produced a 66 MB debug APK on the phone itself (`aether-privacy-kotlin-2.0-debug.apk`):
+`assembleDebug` produced a 66 MB APK on the phone itself:
 the bundled ML Kit model is most of it. The APK was built against the phone's own `aapt2`
 (`android.aapt2FromMavenOverride=/usr/bin/aapt2`) because Google only ships an x86_64 Linux
 `aapt2`; CI on `ubuntu-latest` needs no override.
@@ -45,6 +45,13 @@ the bundled ML Kit model is most of it. The APK was built against the phone's ow
 - **Lifecycle** — foreground service with `specialUse|camera` types and an ongoing
   notification (Calibrate / Turn off). Screen-off releases sensors and camera; screen-on
   restores them. The overlay hides itself while the app's own dashboard is visible.
+
+## Release APK
+
+`ÆTHER PRIVACY 2.0` — `versionCode 6`, `versionName 2.0`, signed with the same
+`CN=Buddy apps` key as the Java build, so it installs straight over ÆTHER PRIVACY 1.4
+(`versionCode 5`, package `com.buddyapps.aetherprivacy`). CI artifacts use the normal debug
+key instead; uninstall the app before switching between the two signatures.
 
 ## Build
 
