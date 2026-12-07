@@ -16,12 +16,14 @@ one that was actually compiled and installed on the Galaxy A06 5G — lives in t
 | | |
 |---|---|
 | Source | complete (Kotlin, Compose, CameraX, ML Kit) |
-| Compiled locally | **no** — no Kotlin/Gradle toolchain on the phone |
-| Compiled in CI | GitHub Actions workflow in `.github/workflows/build.yml` |
+| Compiled locally | **yes** — Gradle 8.11.1 + AGP 8.9.2 on the phone, `assembleDebug` green |
+| Compiled in CI | GitHub Actions workflow in `.github/workflows/build.yml` (pending first run) |
 | Tested on a device | not yet |
 
-The first CI run is the compile check. If it fails, the job log names the file and line —
-nothing here is claimed as working until that run is green and the APK is installed.
+`assembleDebug` produced a 66 MB debug APK on the phone itself (`aether-privacy-kotlin-2.0-debug.apk`):
+the bundled ML Kit model is most of it. The APK was built against the phone's own `aapt2`
+(`android.aapt2FromMavenOverride=/usr/bin/aapt2`) because Google only ships an x86_64 Linux
+`aapt2`; CI on `ubuntu-latest` needs no override.
 
 ## What it does
 
